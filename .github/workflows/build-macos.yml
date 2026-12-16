@@ -1,12 +1,14 @@
 # Glue-Forge — Beatolog: GitHub'ın Mac makinesinde test et, derle, doğrula ve paketle.
 # Kullanım: GitHub > Actions > "Build macOS installer" > Run workflow
-#           (ya da v1.0.0 gibi bir etiket gönder). PKG ve DMG, çalışmanın "Artifacts" bölümünde.
+#           main dalına her gönderimde ve v1.0.0 gibi etiketlerde kendiliğinden çalışır. PKG ve DMG, çalışmanın "Artifacts" bölümünde.
 name: Build macOS installer
 
 on:
   workflow_dispatch:
   push:
+    branches: [ main ]
     tags: [ 'v*' ]
+    paths-ignore: [ '**.md', 'KURULUM.txt' ]
 
 jobs:
   macos:
