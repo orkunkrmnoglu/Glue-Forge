@@ -1,0 +1,59 @@
+# GlueForge — Beatolog: GitHub'ın Mac makinesinde test et, derle, doğrula ve paketle.
+# Kullanım: GitHub > Actions > "Build macOS installer" > Run workflow
+#           (ya da v1.0.0 gibi bir etiket gönder). PKG ve DMG, çalışmanın "Artifacts" bölümünde.
+name: Build macOS installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ 'v*' ]
+
+jobs:
+  macos:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: DSP birim testleri (52 test)
+        run: |
+          clang++ -O2 -std=c++17 -ISource tests/test_core.cpp -o test_core
+          ./test_core | tail -1
+
+      - name: İşlemci + dayanıklılık testleri (macOS üzerinde)
+        run: |
+          cmake -B build-tests -DCMAKE_BUILD_TYPE=Release -DGF_BUILD_SNAPSHOT=ON -DGF_CLAP=OFF
+          cmake --build build-tests --config Release -j "$(sysctl -n hw.ncpu)" --target GlueForgeProcessorTest GlueForgeRobustness GlueForgeBench
+          ./build-tests/GlueForgeProcessorTest_artefacts/Release/GlueForgeProcessorTest | tail -1
+          ./build-tests/GlueForgeRobustness_artefacts/Release/GlueForgeRobustness | tail -1
+          ./build-tests/GlueForgeBench_artefacts/Release/GlueForgeBench
+
+      - name: Kurulum dosyası (AU + VST3 + CLAP, universal arm64 + x86_64)
+        run: ./installer/build_pkg.sh
+
+      - name: Mimari kontrolü (arm64 + x86_64)
+        run: |
+          lipo -info build-mac/GlueForge_artefacts/Release/AU/GlueForge.component/Contents/MacOS/GlueForge
+          lipo -info build-mac/GlueForge_artefacts/Release/VST3/GlueForge.vst3/Contents/MacOS/GlueForge
+
+      - name: Audio Unit doğrulaması (auval)
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R build-mac/GlueForge_artefacts/Release/AU/GlueForge.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aufx GlFg Btlg
+
+      - name: VST3 doğrulaması (pluginval, en sıkı seviye)
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q pluginval.zip
+          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process build-mac/GlueForge_artefacts/Release/VST3/GlueForge.vst3
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Beatolog-GlueForge-macOS
+          if-no-files-found: warn
+          path: |
+            installer/out/*.pkg
+            installer/out/*.dmg

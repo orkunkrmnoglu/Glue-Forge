@@ -1,0 +1,4 @@
+build*/
+installer/out/
+release/
+.DS_Store
