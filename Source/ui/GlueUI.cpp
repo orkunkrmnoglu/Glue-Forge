@@ -292,10 +292,10 @@ Image renderPanelBackground()
         // kazınmış başlık: altta koyu gölge, üstte ince ışık, iki geçişle kalınlık
         const auto brand = Fonts::brand (32, 0.04f);
         const float by = r.getY() + 56.0f;
-        inkCentred ("GlueForge", brand, by, Colours::black, 0.0f, -1.0f);
-        inkCentred ("GlueForge", brand, by, Colours::white.withAlpha (0.12f), 0.0f, 1.0f);
-        inkCentred ("GlueForge", brand, by, Colour (0xffd9d6cc), -0.25f);
-        inkCentred ("GlueForge", brand, by, Colour (0xffd9d6cc), 0.25f);
+        inkCentred ("Glue-Forge", brand, by, Colours::black, 0.0f, -1.0f);
+        inkCentred ("Glue-Forge", brand, by, Colours::white.withAlpha (0.12f), 0.0f, 1.0f);
+        inkCentred ("Glue-Forge", brand, by, Colour (0xffd9d6cc), -0.25f);
+        inkCentred ("Glue-Forge", brand, by, Colour (0xffd9d6cc), 0.25f);
         inkCentred ("MASTERING BUS COMPRESSOR", Fonts::label (9, 0.22f), r.getY() + 79.0f, Colour (0xffa9a597));
     }
 
@@ -931,7 +931,7 @@ Image renderServiceBackground()
                         Rectangle<float> (r.getX() + 4, r.getBottom() - 13, 9, 9), Rectangle<float> (r.getRight() - 13, r.getBottom() - 13, 9, 9) })
             drawScrew (g, s, 0.6f);
         drawInkCentred (g, String::fromUTF8 ("SERVICE  \xc2\xb7  ALIGNMENT"), Fonts::labelBold (15, 0.3f), r.getCentreX(), r.getY() + 30, Colour (0xffd9d6cc));
-        drawInkCentred (g, "GLUEFORGE MASTERING BUS COMPRESSOR", Fonts::label (9, 0.22f), r.getCentreX(), r.getY() + 51, Colour (0xffa9a597));
+        drawInkCentred (g, "GLUE-FORGE MASTERING BUS COMPRESSOR", Fonts::label (9, 0.22f), r.getCentreX(), r.getY() + 51, Colour (0xffa9a597));
     }
     drawSpacedText (g, "SETTINGS ON THIS PAGE ARE SAVED WITH THE SESSION. OVERSAMPLING AND METER SETTINGS ARE NOT PART OF PRESETS.",
                     { 420, 58, 840, 16 }, Fonts::label (10, 0.12f), Ink::print.withAlpha (0.75f), Justification::centredLeft);

@@ -30,9 +30,9 @@ PresetManager::PresetManager (AudioProcessorValueTreeState& s, UndoManager& u)
 File PresetManager::defaultDirectory()
 {
    #if JUCE_MAC
-    return File::getSpecialLocation (File::userHomeDirectory).getChildFile ("Library/Audio/Presets/Beatolog/GlueForge");
+    return File::getSpecialLocation (File::userHomeDirectory).getChildFile ("Library/Audio/Presets/Beatolog/Glue-Forge");
    #else
-    return File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Beatolog/GlueForge/Presets");
+    return File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Beatolog/Glue-Forge/Presets");
    #endif
 }
 

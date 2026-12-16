@@ -43,7 +43,7 @@ juce_add_plugin(GlueForge
     BUNDLE_ID                   com.beatolog.glueforge
     PLUGIN_MANUFACTURER_CODE    Btlg
     PLUGIN_CODE                 GlFg
-    PRODUCT_NAME                "GlueForge"
+    PRODUCT_NAME                "Glue-Forge"
     DESCRIPTION                 "Mastering Bus Compressor"
     FORMATS                     ${GF_FORMATS}
     IS_SYNTH                    FALSE
@@ -127,28 +127,28 @@ if(GF_BUILD_SNAPSHOT)
     juce_add_console_app(GlueForgeSnapshot PRODUCT_NAME "GlueForgeSnapshot")
     target_sources(GlueForgeSnapshot PRIVATE tests/snapshot.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/PresetManager.cpp Source/ui/GlueUI.cpp Source/ui/TopStrip.cpp)
     target_include_directories(GlueForgeSnapshot PRIVATE Source)
-    target_compile_definitions(GlueForgeSnapshot PRIVATE JucePlugin_Name="GlueForge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_compile_definitions(GlueForgeSnapshot PRIVATE JucePlugin_Name="Glue-Forge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(GlueForgeSnapshot PRIVATE GlueForgeAssets juce::juce_audio_utils juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags)
 
     juce_add_console_app(GlueForgeRobustness PRODUCT_NAME "GlueForgeRobustness")
     target_sources(GlueForgeRobustness PRIVATE tests/robustness_test.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/PresetManager.cpp Source/ui/GlueUI.cpp Source/ui/TopStrip.cpp)
     target_include_directories(GlueForgeRobustness PRIVATE Source)
-    target_compile_definitions(GlueForgeRobustness PRIVATE JucePlugin_Name="GlueForge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_compile_definitions(GlueForgeRobustness PRIVATE JucePlugin_Name="Glue-Forge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(GlueForgeRobustness PRIVATE GlueForgeAssets juce::juce_audio_utils juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags)
 
     juce_add_console_app(GlueForgeBench PRODUCT_NAME "GlueForgeBench")
     target_sources(GlueForgeBench PRIVATE tests/bench.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/PresetManager.cpp Source/ui/GlueUI.cpp Source/ui/TopStrip.cpp)
     target_include_directories(GlueForgeBench PRIVATE Source)
-    target_compile_definitions(GlueForgeBench PRIVATE JucePlugin_Name="GlueForge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_compile_definitions(GlueForgeBench PRIVATE JucePlugin_Name="Glue-Forge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(GlueForgeBench PRIVATE GlueForgeAssets juce::juce_audio_utils juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags)
 
     juce_add_console_app(GlueForgeProcessorTest PRODUCT_NAME "GlueForgeProcessorTest")
     target_sources(GlueForgeProcessorTest PRIVATE tests/processor_test.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/PresetManager.cpp Source/ui/GlueUI.cpp Source/ui/TopStrip.cpp)
     target_include_directories(GlueForgeProcessorTest PRIVATE Source)
-    target_compile_definitions(GlueForgeProcessorTest PRIVATE JucePlugin_Name="GlueForge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_compile_definitions(GlueForgeProcessorTest PRIVATE JucePlugin_Name="Glue-Forge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(GlueForgeProcessorTest PRIVATE GlueForgeAssets juce::juce_audio_utils juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags)
 endif()

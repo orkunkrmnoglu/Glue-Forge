@@ -1,12 +1,12 @@
-GlueForge kurulum dosyası (PKG / DMG) nasıl alınır
+Glue-Forge kurulum dosyası (PKG / DMG) nasıl alınır
 ==================================================
 
 YOL 1 – GitHub (Mac'te hiçbir şey kurmadan)
 1. GitHub'da depo sayfasını aç > Actions > "Build macOS installer" > Run workflow.
 2. ~25-40 dakika sonra çalışma yeşil tik alır. Sayfanın altındaki "Artifacts" bölümünden
-   "Beatolog-GlueForge-macOS" dosyasını indir, zip'i aç:
-     Beatolog-GlueForge-<sürüm>.dmg  -> başka Mac'lere dağıtmak için
-     Beatolog-GlueForge-<sürüm>.pkg  -> çift tıkla, kur (AU + VST3 + CLAP)
+   "Beatolog-Glue-Forge-macOS" dosyasını indir, zip'i aç:
+     Beatolog-Glue-Forge-<sürüm>.dmg  -> başka Mac'lere dağıtmak için
+     Beatolog-Glue-Forge-<sürüm>.pkg  -> çift tıkla, kur (AU + VST3 + CLAP)
    GitHub bu sırada testleri de çalıştırır; AU'yu auval, VST3'ü pluginval ile doğrular.
 
 YOL 2 – Kendi Mac'inde
@@ -18,8 +18,8 @@ YOL 2 – Kendi Mac'inde
 Kurulumdan sonra
 - İmzasız kurulum olduğu için diğer Mac'lerde ilk açılışta: sağ tık > Aç
   (ya da Sistem Ayarları > Gizlilik ve Güvenlik > "Yine de Aç").
-- DAW'ı yeniden başlat, pluginleri tara. GlueForge "Beatolog" altında listelenir.
-- Kullanıcı presetleri: ~/Library/Audio/Presets/Beatolog/GlueForge
+- DAW'ı yeniden başlat, pluginleri tara. Glue-Forge "Beatolog" altında listelenir.
+- Kullanıcı presetleri: ~/Library/Audio/Presets/Beatolog/Glue-Forge
 
 AAX (Pro Tools): AAX SDK gerekir; AAX_SDK_PATH=/yol/aax-sdk ./installer/build_pkg.sh
 İmzasız AAX yalnız Pro Tools Developer sürümünde açılır (PACE imzası gerekir).

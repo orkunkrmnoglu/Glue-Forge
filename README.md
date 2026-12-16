@@ -1,4 +1,4 @@
-# GlueForge · Mastering Bus Compressor — v1.0.0
+# Glue-Forge · Mastering Bus Compressor — v1.0.0
 
 Beatolog Audio. SSL G-Bus'ın sıkı VCA karakteri ile Shadow Hills'in optik kademesi ve
 transformer rengini birleştiren mastering glue kompresörü.
@@ -73,7 +73,7 @@ aynısını yaz, böylece DAW'larda hepsi aynı üretici altında listelenir. `P
 cmake -B build-test -DGF_BUILD_HOST_TEST=ON
 cmake --build build-test --target GlueCoreTests GlueForgeHostTest
 ./build-test/GlueCoreTests                        # 30+ DSP testi (eğri, oran, attack/release, THD, tık, kararlılık)
-./build-test/GlueForgeHostTest_artefacts/Release/GlueForgeHostTest ~/Library/Audio/Plug-Ins/VST3/GlueForge.vst3
+./build-test/GlueForgeHostTest_artefacts/Release/GlueForgeHostTest ~/Library/Audio/Plug-Ins/VST3/Glue-Forge.vst3
 ```
 
 Bu sürüm Linux'ta VST3 olarak derlendi ve şunlar doğrulandı: tüm DSP testleri, gerçek host yüklemesi
@@ -123,7 +123,7 @@ Modlar arası geçişler 20 ms çapraz geçişle, tıksız.
 Loud Master Glue · Steel Density (Parallel) · Parallel Punch. Eşikler tipik mastering seviyesine göre ayarlı (panel 0 = −10 dBFS RMS);
 kaydın seviyesine göre Threshold'u ince ayarla.
 
-**Kullanıcı presetleri:** `~/Library/Audio/Presets/Beatolog/GlueForge/*.gfpreset` (düz XML; başka Mac'e kopyalanabilir).
+**Kullanıcı presetleri:** `~/Library/Audio/Presets/Beatolog/Glue-Forge/*.gfpreset` (düz XML; başka Mac'e kopyalanabilir).
 
 ## Faz 4 – Profesyonel özellikler
 

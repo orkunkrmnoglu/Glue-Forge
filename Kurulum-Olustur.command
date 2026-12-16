@@ -1,8 +1,8 @@
 #!/bin/bash
-# GlueForge (Beatolog) - Mac'te çift tıkla: AU + VST3 + CLAP içeren PKG ve DMG kurulum dosyasını üretir.
+# Glue-Forge (Beatolog) - Mac'te çift tıkla: AU + VST3 + CLAP içeren PKG ve DMG kurulum dosyasını üretir.
 cd "$(dirname "$0")"
 set -e
-echo "=== GlueForge kurulum dosyası hazırlanıyor ==="
+echo "=== Glue-Forge kurulum dosyası hazırlanıyor ==="
 
 # 1) Apple derleyici araçları (Command Line Tools)
 if ! xcode-select -p >/dev/null 2>&1; then

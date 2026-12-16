@@ -3,7 +3,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 
 // Fabrika + kullanıcı presetleri.
-// Kullanıcı presetleri: macOS'ta ~/Library/Audio/Presets/Beatolog/GlueForge/*.gfpreset
+// Kullanıcı presetleri: macOS'ta ~/Library/Audio/Presets/Beatolog/Glue-Forge/*.gfpreset
 // (diğer sistemlerde uygulama verisi klasörü). Dosyalar düz XML'dir, elle de paylaşılabilir.
 class PresetManager
 {

@@ -17,7 +17,7 @@ static void setParam (juce::AudioPluginInstance& p, const juce::String& id, floa
 int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI init;
-    const juce::String path = argc > 1 ? argv[1] : "/root/.vst3/GlueForge.vst3";
+    const juce::String path = argc > 1 ? argv[1] : "/root/.vst3/Glue-Forge.vst3";
 
     juce::VST3PluginFormat fmt;
     juce::OwnedArray<juce::PluginDescription> descs;

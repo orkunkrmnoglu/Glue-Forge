@@ -1,4 +1,4 @@
-# GlueForge — Beatolog: GitHub'ın Mac makinesinde test et, derle, doğrula ve paketle.
+# Glue-Forge — Beatolog: GitHub'ın Mac makinesinde test et, derle, doğrula ve paketle.
 # Kullanım: GitHub > Actions > "Build macOS installer" > Run workflow
 #           (ya da v1.0.0 gibi bir etiket gönder). PKG ve DMG, çalışmanın "Artifacts" bölümünde.
 name: Build macOS installer
@@ -33,13 +33,13 @@ jobs:
 
       - name: Mimari kontrolü (arm64 + x86_64)
         run: |
-          lipo -info build-mac/GlueForge_artefacts/Release/AU/GlueForge.component/Contents/MacOS/GlueForge
-          lipo -info build-mac/GlueForge_artefacts/Release/VST3/GlueForge.vst3/Contents/MacOS/GlueForge
+          lipo -info build-mac/GlueForge_artefacts/Release/AU/Glue-Forge.component/Contents/MacOS/Glue-Forge
+          lipo -info build-mac/GlueForge_artefacts/Release/VST3/Glue-Forge.vst3/Contents/MacOS/Glue-Forge
 
       - name: Audio Unit doğrulaması (auval)
         run: |
           mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R build-mac/GlueForge_artefacts/Release/AU/GlueForge.component ~/Library/Audio/Plug-Ins/Components/
+          cp -R build-mac/GlueForge_artefacts/Release/AU/Glue-Forge.component ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar || true
           auval -v aufx GlFg Btlg
 
@@ -47,12 +47,12 @@ jobs:
         run: |
           curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
           unzip -q pluginval.zip
-          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process build-mac/GlueForge_artefacts/Release/VST3/GlueForge.vst3
+          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process build-mac/GlueForge_artefacts/Release/VST3/Glue-Forge.vst3
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Beatolog-GlueForge-macOS
+          name: Beatolog-Glue-Forge-macOS
           if-no-files-found: warn
           path: |
             installer/out/*.pkg
