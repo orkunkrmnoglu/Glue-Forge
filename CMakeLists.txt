@@ -138,6 +138,13 @@ if(GF_BUILD_SNAPSHOT)
     target_link_libraries(GlueForgeRobustness PRIVATE GlueForgeAssets juce::juce_audio_utils juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags)
 
+    juce_add_console_app(GlueForgePromo PRODUCT_NAME "GlueForgePromo")
+    target_sources(GlueForgePromo PRIVATE tools/promo/promo.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/PresetManager.cpp Source/ui/GlueUI.cpp Source/ui/TopStrip.cpp)
+    target_include_directories(GlueForgePromo PRIVATE Source)
+    target_compile_definitions(GlueForgePromo PRIVATE JucePlugin_Name="Glue-Forge" JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_link_libraries(GlueForgePromo PRIVATE GlueForgeAssets juce::juce_audio_utils juce::juce_dsp
+        PUBLIC juce::juce_recommended_config_flags)
+
     juce_add_console_app(GlueForgeBench PRODUCT_NAME "GlueForgeBench")
     target_sources(GlueForgeBench PRIVATE tests/bench.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/PresetManager.cpp Source/ui/GlueUI.cpp Source/ui/TopStrip.cpp)
     target_include_directories(GlueForgeBench PRIVATE Source)

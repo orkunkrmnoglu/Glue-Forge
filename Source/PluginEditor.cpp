@@ -59,6 +59,11 @@ void GlueForgeAudioProcessorEditor::mouseWheelMove (const juce::MouseEvent&, con
 
 void GlueForgeAudioProcessorEditor::timerCallback()
 {
+    updateMeters();
+}
+
+void GlueForgeAudioProcessorEditor::updateMeters()
+{
     // her karede üç ölçüm de okunur (seçili olmayanlar birikmesin)
     const float gr = proc.popGainReductionDb(), in = proc.popInputDb(), out = proc.popOutputDb();
     const int mode = juce::roundToInt (proc.apvts.getRawParameterValue (ParamIDs::meterMode)->load());

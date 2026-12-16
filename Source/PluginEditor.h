@@ -18,6 +18,9 @@ public:
     void mouseDown (const juce::MouseEvent&) override;   // her yeni dokunuş = yeni undo adımı
     void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
 
+    // Ölçü/ibre güncellemesi (timer'dan; test ve tanıtım videosu aracı da doğrudan çağırır)
+    void updateMeters();
+
     static constexpr int kContentW = gfui::kPanelW;
     static constexpr int kContentH = gfui::kPanelH + gfui::kStripH;
 
